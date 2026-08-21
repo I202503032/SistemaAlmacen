@@ -1,0 +1,55 @@
+@model List<SistemaAlmacen.MVC.Models.Requerimiento>
+
+@{
+    ViewData["Title"] = "Requerimientos";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Requerimientos</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo Requerimiento
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>ID Usuario</th>
+                <th>Estado</th>
+                <th>Observación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.IdRequerimiento</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.IdUsuario</td>
+                    <td>@item.Estado</td>
+                    <td>@item.Observacion</td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.IdRequerimiento"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

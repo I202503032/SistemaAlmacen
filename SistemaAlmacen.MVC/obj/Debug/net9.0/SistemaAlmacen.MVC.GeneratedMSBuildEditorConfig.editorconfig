@@ -1,0 +1,73 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = SistemaAlmacen.MVC
+build_property.RootNamespace = SistemaAlmacen.MVC
+build_property.ProjectDir = C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/DetalleRequerimientos/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVJlcXVlcmltaWVudG9zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/DetalleRequerimientos/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVJlcXVlcmltaWVudG9zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/DetalleRequerimientos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVJlcXVlcmltaWVudG9zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Modules/Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kdWxlc1xGb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Modules/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9kdWxlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Requerimientos/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVyaW1pZW50b3NcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Requerimientos/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVyaW1pZW50b3NcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Requerimientos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVxdWVyaW1pZW50b3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/stc_g/Downloads/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen/SistemaAlmacen.MVC/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

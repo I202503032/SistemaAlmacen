@@ -1,0 +1,36 @@
+@SistemaAlmacen_HostAddress = http://localhost:5281
+
+### Listar categorías
+GET {{SistemaAlmacen_HostAddress}}/api/categorias
+Accept: application/json
+
+###
+
+### Registrar categoría
+POST {{SistemaAlmacen_HostAddress}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Uniformes Institucionales",
+  "descripcion": "Uniformes destinados al personal de Seguridad Ciudadana"
+}
+
+###
+
+### Actualizar categoría
+PUT {{SistemaAlmacen_HostAddress}}/api/categorias/7
+Content-Type: application/json
+
+{
+  "nombre": "Uniformes de Seguridad",
+  "descripcion": "Uniformes destinados al personal operativo de Seguridad Ciudadana"
+}
+### Registrar ubicación
+
+POST {{SistemaAlmacen_HostAddress}}/api/ubicaciones
+Content-Type: application/json
+
+{
+    "nombre": "Almacén Secundario",
+    "descripcion": "Área secundaria para almacenamiento de bienes"
+}

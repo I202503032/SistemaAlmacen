@@ -1,0 +1,13 @@
+@model ModulePageViewModel
+@{ var editing = Model.Item is not null && Model.Item[Model.Module.IdField] is not null; ViewData["Title"] = editing ? "Editar " + Model.Module.Title : "Nuevo " + Model.Module.Title; }
+<div class="page-title"><div><h1>@ViewData["Title"]</h1><p>Complete los datos y guarde los cambios.</p></div><a asp-action="Index" asp-route-modulo="@Model.Module.Key">Volver al listado</a></div>
+@if (Model.Error is not null) { <div class="error">@Model.Error</div> }
+<form class="edit-form" method="post">@Html.AntiForgeryToken()
+@foreach (var field in Model.Module.Fields) { var value = Model.Item?[field.Name]?.ToString() ?? ""; <div class="field">
+<label for="@field.Name">@field.Label</label>
+@if (field.Type == "textarea") { <textarea id="@field.Name" name="@field.Name">@value</textarea> }
+else if (field.Type == "select") { <select id="@field.Name" name="@field.Name">@foreach (var option in field.Options!.Split('|')) { if (option == value) { <option value="@option" selected>@option</option> } else { <option value="@option">@option</option> } }</select> }
+else if (field.Type == "checkbox") { <input id="@field.Name" name="@field.Name" type="checkbox" @(value.Equals("true", StringComparison.OrdinalIgnoreCase) ? "checked" : "") /> }
+else { <input id="@field.Name" name="@field.Name" type="@field.Type" value="@value" /> }
+</div> }
+<button type="submit">Guardar</button></form>

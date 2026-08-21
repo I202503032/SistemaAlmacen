@@ -1,0 +1,78 @@
+@model SistemaAlmacen.MVC.Models.DetalleRequerimiento
+
+@{
+    ViewData["Title"] = "Editar Detalle";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar Detalle de Requerimiento</h2>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.IdDetalleReq"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <input type="hidden"
+               asp-for="IdDetalleReq" />
+
+        <div class="mb-3">
+            <label asp-for="IdRequerimiento"
+                   class="form-label">
+                ID Requerimiento
+            </label>
+
+            <input asp-for="IdRequerimiento"
+                   class="form-control" />
+
+            <span asp-validation-for="IdRequerimiento"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdBien"
+                   class="form-label">
+                ID Bien
+            </label>
+
+            <input asp-for="IdBien"
+                   class="form-control" />
+
+            <span asp-validation-for="IdBien"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cantidad"
+                   class="form-label">
+                Cantidad
+            </label>
+
+            <input asp-for="Cantidad"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="Cantidad"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-warning">
+            Actualizar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

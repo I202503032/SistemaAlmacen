@@ -1,0 +1,58 @@
+@model SistemaAlmacen.MVC.Models.Requerimiento
+
+@{
+    ViewData["Title"] = "Nuevo Requerimiento";
+}
+
+<div class="container mt-4">
+
+    <h2>Nuevo Requerimiento</h2>
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdUsuario" class="form-label">
+                ID Usuario
+            </label>
+
+            <input asp-for="IdUsuario"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="IdUsuario"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Observacion" class="form-label">
+                Observación
+            </label>
+
+            <textarea asp-for="Observacion"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Observacion"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Registrar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

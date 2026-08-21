@@ -1,0 +1,4 @@
+@{ ViewData["Title"] = "Iniciar sesión"; }
+<section class="login"><h1>Iniciar sesión</h1><p>Acceda al sistema de gestión de almacén.</p>
+@if (ViewBag.Error is not null) { <div class="error">@ViewBag.Error</div> }
+<form method="post"><input name="usuario" placeholder="Usuario" autocomplete="username" required /><input name="password" type="password" placeholder="Contraseña" autocomplete="current-password" required /><button type="submit">Ingresar</button></form></section>

@@ -1,0 +1,9 @@
+@model ModulePageViewModel
+@{ ViewData["Title"] = Model.Module.Title; }
+<div class="page-title"><div><h1>@Model.Module.Title</h1><p>Listado y mantenimiento de @Model.Module.Title.ToLower().</p></div><a class="button" asp-action="Form" asp-route-modulo="@Model.Module.Key">Nuevo registro</a></div>
+@if (TempData["Success"] is not null) { <div class="success">@TempData["Success"]</div> }
+@if (Model.Error is not null) { <div class="error">@Model.Error</div> }
+else if (Model.Items.Count == 0) { <p class="empty">No hay registros para mostrar.</p> }
+else { <div class="table-wrap"><table><thead><tr><th>ID</th>@foreach (var field in Model.Module.Fields) { <th>@field.Label</th> }<th></th></tr></thead><tbody>
+@foreach (var item in Model.Items) { <tr><td>@item[Model.Module.IdField]</td>@foreach (var field in Model.Module.Fields) { <td>@item[field.Name]</td> }<td><a asp-action="Form" asp-route-modulo="@Model.Module.Key" asp-route-id="@item[Model.Module.IdField]">Editar</a></td></tr> }
+</tbody></table></div> }
