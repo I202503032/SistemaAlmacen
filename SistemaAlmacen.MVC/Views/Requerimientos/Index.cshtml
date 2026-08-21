@@ -39,12 +39,19 @@
                     <td>@item.Observacion</td>
 
                     <td>
-                        <a asp-action="Edit"
-                           asp-route-id="@item.IdRequerimiento"
-                           class="btn btn-warning btn-sm">
-                            Editar
-                        </a>
-                    </td>
+    <a asp-action="Edit"
+       asp-route-id="@item.IdRequerimiento"
+       class="btn btn-warning btn-sm">
+        Editar
+    </a>
+
+    <a asp-controller="DetalleRequerimientos"
+       asp-action="Index"
+       asp-route-idRequerimiento="@item.IdRequerimiento"
+       class="btn btn-info btn-sm">
+        Ver detalles
+    </a>
+</td>
                 </tr>
             }
 

@@ -59,3 +59,4 @@ C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlm
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC\obj\Debug\net9.0\SistemaAlmacen.MVC.pdb
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC\obj\Debug\net9.0\SistemaAlmacen.MVC.genruntimeconfig.cache
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC\obj\Debug\net9.0\ref\SistemaAlmacen.MVC.dll
+C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.MVC\obj\Debug\net9.0\SistemaAlmacen.MVC.sourcelink.json

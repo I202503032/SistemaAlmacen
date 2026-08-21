@@ -7,31 +7,46 @@ namespace SistemaAlmacen.MVC.Controllers
     public class DetalleRequerimientosController : Controller
     {
         private readonly IHttpClientFactory _httpClientFactory;
-
         public DetalleRequerimientosController(
             IHttpClientFactory httpClientFactory)
         {
             _httpClientFactory = httpClientFactory;
         }
-
         // LISTAR
-        public async Task<IActionResult> Index()
-        {
-            var client = _httpClientFactory.CreateClient("Api");
+        public async Task<IActionResult> Index(int? idRequerimiento)
+{
+    var client = _httpClientFactory.CreateClient("Api");
 
-            var lista = await client.GetFromJsonAsync<
-                List<DetalleRequerimiento>>(
-                "api/detalle-requerimientos");
+    string url;
 
-            return View(lista ?? new List<DetalleRequerimiento>());
-        }
+    if (idRequerimiento.HasValue)
+    {
+        url = $"api/detalle-requerimientos/requerimiento/{idRequerimiento.Value}";
+    }
+    else
+    {
+        url = "api/detalle-requerimientos";
+    }
 
+    var lista = await client.GetFromJsonAsync<
+        List<DetalleRequerimiento>>(url);
+
+    ViewBag.IdRequerimiento = idRequerimiento;
+
+    return View(lista ?? new List<DetalleRequerimiento>());
+}
         // MOSTRAR FORMULARIO DE REGISTRO
         [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
+public IActionResult Create(int? idRequerimiento)
+{
+    var detalle = new DetalleRequerimiento();
+
+    if (idRequerimiento.HasValue)
+    {
+        detalle.IdRequerimiento = idRequerimiento.Value;
+    }
+    return View(detalle);
+}
 
         // REGISTRAR
         [HttpPost]
@@ -54,9 +69,11 @@ namespace SistemaAlmacen.MVC.Controllers
                 detalle);
 
             if (response.IsSuccessStatusCode)
-            {
-                return RedirectToAction(nameof(Index));
-            }
+{
+    return RedirectToAction(
+        nameof(Index),
+        new { idRequerimiento = detalle.IdRequerimiento });
+}
 
             var mensaje = await response.Content.ReadAsStringAsync();
 

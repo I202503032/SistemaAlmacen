@@ -394,3 +394,4 @@ C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlm
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.API\obj\Debug\net9.0\SistemaAlmacen.API.pdb
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.API\obj\Debug\net9.0\SistemaAlmacen.API.genruntimeconfig.cache
 C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.API\obj\Debug\net9.0\ref\SistemaAlmacen.API.dll
+C:\Users\stc_g\Downloads\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen\SistemaAlmacen.API\obj\Debug\net9.0\SistemaAlmacen.API.sourcelink.json

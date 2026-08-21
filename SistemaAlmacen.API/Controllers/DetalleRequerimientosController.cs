@@ -25,9 +25,23 @@ namespace SistemaAlmacen.API.Controllers
             return Ok(lista);
         }
 
+        // GET: api/detalle-requerimientos/requerimiento/{idRequerimiento}
+        [HttpGet("requerimiento/{idRequerimiento:int}")]
+        public IActionResult GetPorRequerimiento(int idRequerimiento)
+        {
+            var lista = _repository.Listar();
+
+            var detalles = lista
+                .Where(x => x.IdRequerimiento == idRequerimiento)
+                .ToList();
+
+            return Ok(detalles);
+        }
+
         // POST: api/detalle-requerimientos
         [HttpPost]
-        public IActionResult Post([FromBody] DetalleRequerimiento detalle)
+        public IActionResult Post(
+            [FromBody] DetalleRequerimiento detalle)
         {
             if (detalle.Cantidad <= 0)
             {

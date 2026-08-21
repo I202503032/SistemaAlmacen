@@ -18,14 +18,13 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpClient<ApiClient>(client =>
 {
     client.BaseAddress = new Uri(
-        builder.Configuration["Api:BaseUrl"] ?? "https://localhost:7089/");
+        builder.Configuration["Api:BaseUrl"] ?? "http://localhost:5281/");
 });
 
-// Cliente utilizado por nuestros nuevos Controllers
 builder.Services.AddHttpClient("Api", client =>
 {
     client.BaseAddress = new Uri(
-        builder.Configuration["Api:BaseUrl"] ?? "https://localhost:7089/");
+        builder.Configuration["Api:BaseUrl"] ?? "http://localhost:5281/");
 });
 
 var app = builder.Build();

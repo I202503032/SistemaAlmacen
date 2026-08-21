@@ -15,18 +15,19 @@
         </div>
 
         <div class="mb-3">
-            <label asp-for="IdRequerimiento"
-                   class="form-label">
-                ID Requerimiento
-            </label>
+    <label asp-for="IdRequerimiento"
+           class="form-label">
+        ID Requerimiento
+    </label>
 
-            <input asp-for="IdRequerimiento"
-                   class="form-control" />
+    <input asp-for="IdRequerimiento"
+           class="form-control"
+           readonly />
 
-            <span asp-validation-for="IdRequerimiento"
-                  class="text-danger">
-            </span>
-        </div>
+    <span asp-validation-for="IdRequerimiento"
+          class="text-danger">
+    </span>
+</div>
 
         <div class="mb-3">
             <label asp-for="IdBien"
