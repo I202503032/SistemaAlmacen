@@ -20,6 +20,7 @@
                asp-for="IdRequerimiento" />
 
         <div class="mb-3">
+
             <label class="form-label">
                 ID Requerimiento
             </label>
@@ -27,9 +28,11 @@
             <input asp-for="IdRequerimiento"
                    class="form-control"
                    readonly />
+
         </div>
 
         <div class="mb-3">
+
             <label class="form-label">
                 Fecha
             </label>
@@ -37,25 +40,36 @@
             <input asp-for="Fecha"
                    class="form-control"
                    readonly />
+
         </div>
 
         <div class="mb-3">
+
             <label asp-for="IdUsuario"
                    class="form-label">
-                ID Usuario
+                Usuario
             </label>
 
-            <input asp-for="IdUsuario"
-                   class="form-control"
-                   type="number"
-                   min="1" />
+            <select asp-for="IdUsuario"
+                    class="form-select">
+
+                @foreach (var usuario in ViewBag.Usuarios)
+                {
+                    <option value="@usuario.IdUsuario">
+                        @usuario.IdUsuario - @usuario.Nombre @usuario.Apellido (@usuario.UsuarioNombre)
+                    </option>
+                }
+
+            </select>
 
             <span asp-validation-for="IdUsuario"
                   class="text-danger">
             </span>
+
         </div>
 
         <div class="mb-3">
+
             <label asp-for="Estado"
                    class="form-label">
                 Estado
@@ -81,9 +95,11 @@
             <span asp-validation-for="Estado"
                   class="text-danger">
             </span>
+
         </div>
 
         <div class="mb-3">
+
             <label asp-for="Observacion"
                    class="form-label">
                 Observación
@@ -96,6 +112,7 @@
             <span asp-validation-for="Observacion"
                   class="text-danger">
             </span>
+
         </div>
 
         <button type="submit"

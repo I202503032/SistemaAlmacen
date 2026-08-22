@@ -8,9 +8,7 @@
 
     <h2>Editar Detalle de Requerimiento</h2>
 
-    <form asp-action="Edit"
-          asp-route-id="@Model.IdDetalleReq"
-          method="post">
+    <form asp-action="Edit" method="post">
 
         <div asp-validation-summary="ModelOnly"
              class="text-danger mb-3">
@@ -26,7 +24,8 @@
             </label>
 
             <input asp-for="IdRequerimiento"
-                   class="form-control" />
+                   class="form-control"
+                   readonly />
 
             <span asp-validation-for="IdRequerimiento"
                   class="text-danger">
@@ -34,18 +33,28 @@
         </div>
 
         <div class="mb-3">
-            <label asp-for="IdBien"
-                   class="form-label">
-                ID Bien
-            </label>
+    <label asp-for="IdBien"
+           class="form-label">
+        Bien
+    </label>
 
-            <input asp-for="IdBien"
-                   class="form-control" />
+    <select asp-for="IdBien"
+            class="form-select">
 
-            <span asp-validation-for="IdBien"
-                  class="text-danger">
-            </span>
-        </div>
+        @foreach (var bien in ViewBag.Bienes)
+        {
+            <option value="@bien.IdBien"
+                    selected="@(bien.IdBien == Model.IdBien)">
+                @bien.Codigo - @bien.Nombre (Stock: @bien.Stock)
+            </option>
+        }
+
+    </select>
+
+    <span asp-validation-for="IdBien"
+          class="text-danger">
+    </span>
+</div>
 
         <div class="mb-3">
             <label asp-for="Cantidad"
@@ -64,11 +73,12 @@
         </div>
 
         <button type="submit"
-                class="btn btn-warning">
+                class="btn btn-primary">
             Actualizar
         </button>
 
         <a asp-action="Index"
+           asp-route-idRequerimiento="@Model.IdRequerimiento"
            class="btn btn-secondary">
             Cancelar
         </a>

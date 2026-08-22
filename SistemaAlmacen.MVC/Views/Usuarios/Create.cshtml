@@ -1,0 +1,111 @@
+@model SistemaAlmacen.MVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Nuevo Usuario";
+}
+
+<div class="container mt-4">
+
+    <h2>Nuevo Usuario</h2>
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Nombre"
+                   class="form-label">
+                Nombre
+            </label>
+
+            <input asp-for="Nombre"
+                   class="form-control" />
+
+            <span asp-validation-for="Nombre"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Apellido"
+                   class="form-label">
+                Apellido
+            </label>
+
+            <input asp-for="Apellido"
+                   class="form-control" />
+
+            <span asp-validation-for="Apellido"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UsuarioNombre"
+                   class="form-label">
+                Nombre de Usuario
+            </label>
+
+            <input asp-for="UsuarioNombre"
+                   class="form-control" />
+
+            <span asp-validation-for="UsuarioNombre"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password"
+                   class="form-label">
+                Contraseña
+            </label>
+
+            <input asp-for="Password"
+                   class="form-control"
+                   type="password" />
+
+            <span asp-validation-for="Password"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+    <label asp-for="IdRol" class="form-label">
+        Rol
+    </label>
+
+    <select asp-for="IdRol" class="form-select">
+
+        <option value="0">
+            -- Seleccione un rol --
+        </option>
+
+        @foreach (var rol in ViewBag.Roles)
+        {
+            <option value="@rol.IdRol">
+                @rol.Nombre
+            </option>
+            }
+
+        </select>
+
+        <span asp-validation-for="IdRol"
+          class="text-danger">
+        </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Registrar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

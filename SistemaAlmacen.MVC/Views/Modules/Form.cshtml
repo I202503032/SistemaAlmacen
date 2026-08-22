@@ -1,13 +1,191 @@
 @model ModulePageViewModel
-@{ var editing = Model.Item is not null && Model.Item[Model.Module.IdField] is not null; ViewData["Title"] = editing ? "Editar " + Model.Module.Title : "Nuevo " + Model.Module.Title; }
-<div class="page-title"><div><h1>@ViewData["Title"]</h1><p>Complete los datos y guarde los cambios.</p></div><a asp-action="Index" asp-route-modulo="@Model.Module.Key">Volver al listado</a></div>
-@if (Model.Error is not null) { <div class="error">@Model.Error</div> }
-<form class="edit-form" method="post">@Html.AntiForgeryToken()
-@foreach (var field in Model.Module.Fields) { var value = Model.Item?[field.Name]?.ToString() ?? ""; <div class="field">
-<label for="@field.Name">@field.Label</label>
-@if (field.Type == "textarea") { <textarea id="@field.Name" name="@field.Name">@value</textarea> }
-else if (field.Type == "select") { <select id="@field.Name" name="@field.Name">@foreach (var option in field.Options!.Split('|')) { if (option == value) { <option value="@option" selected>@option</option> } else { <option value="@option">@option</option> } }</select> }
-else if (field.Type == "checkbox") { <input id="@field.Name" name="@field.Name" type="checkbox" @(value.Equals("true", StringComparison.OrdinalIgnoreCase) ? "checked" : "") /> }
-else { <input id="@field.Name" name="@field.Name" type="@field.Type" value="@value" /> }
-</div> }
-<button type="submit">Guardar</button></form>
+
+@{
+    var editing = Model.Item is not null &&
+                  Model.Item[Model.Module.IdField] is not null;
+
+    ViewData["Title"] = editing
+        ? "Editar " + Model.Module.Title
+        : "Nuevo " + Model.Module.Title;
+}
+
+<div class="container-fluid">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                @ViewData["Title"]
+            </h1>
+
+            <p class="text-muted mb-0">
+                Complete los datos y guarde los cambios.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-secondary"
+           asp-action="Index"
+           asp-route-modulo="@Model.Module.Key">
+
+            ← Volver al listado
+
+        </a>
+
+    </div>
+
+
+    <!-- MENSAJE DE ERROR -->
+    @if (Model.Error is not null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            <strong>Error:</strong>
+            @Model.Error
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- FORMULARIO -->
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5 class="mb-0">
+                        @(editing ? "Editar información" : "Registrar información")
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        @foreach (var field in Model.Module.Fields)
+                        {
+                            var value = Model.Item?[field.Name]?.ToString() ?? "";
+
+                            <div class="mb-3">
+
+                                <label for="@field.Name"
+                                       class="form-label fw-semibold">
+
+                                    @field.Label
+
+                                </label>
+
+
+                                @if (field.Type == "textarea")
+                                {
+                                    <textarea id="@field.Name"
+                                              name="@field.Name"
+                                              class="form-control"
+                                              rows="4">@value</textarea>
+                                }
+                                else if (field.Type == "select")
+                                {
+                                    <select id="@field.Name"
+                                            name="@field.Name"
+                                            class="form-select">
+
+                                        @foreach (var option in field.Options!.Split('|'))
+                                        {
+                                            if (option == value)
+                                            {
+                                                <option value="@option"
+                                                        selected>
+                                                    @option
+                                                </option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@option">
+                                                    @option
+                                                </option>
+                                            }
+                                        }
+
+                                    </select>
+                                }
+                                else if (field.Type == "checkbox")
+                                {
+                                    <div class="form-check">
+
+                                        <input id="@field.Name"
+                                               name="@field.Name"
+                                               type="checkbox"
+                                               class="form-check-input"
+                                               value="true"
+                                               @(value.Equals("true",
+                                                   StringComparison.OrdinalIgnoreCase)
+                                                   ? "checked"
+                                                   : "") />
+
+                                        <label class="form-check-label"
+                                               for="@field.Name">
+
+                                            @field.Label
+
+                                        </label>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <input id="@field.Name"
+                                           name="@field.Name"
+                                           type="@field.Type"
+                                           value="@value"
+                                           class="form-control" />
+                                }
+
+                            </div>
+                        }
+
+
+                        <!-- BOTONES -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+
+                            <a class="btn btn-secondary"
+                               asp-action="Index"
+                               asp-route-modulo="@Model.Module.Key">
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                @(editing ? "Guardar cambios" : "Guardar")
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,159 @@
+@model SistemaAlmacen.MVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar Usuario</h2>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.IdUsuario"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <input type="hidden"
+               asp-for="IdUsuario" />
+
+        <div class="mb-3">
+            <label asp-for="IdUsuario"
+                   class="form-label">
+                ID Usuario
+            </label>
+
+            <input asp-for="IdUsuario"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Nombre"
+                   class="form-label">
+                Nombre
+            </label>
+
+            <input asp-for="Nombre"
+                   class="form-control" />
+
+            <span asp-validation-for="Nombre"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Apellido"
+                   class="form-label">
+                Apellido
+            </label>
+
+            <input asp-for="Apellido"
+                   class="form-control" />
+
+            <span asp-validation-for="Apellido"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UsuarioNombre"
+                   class="form-label">
+                Nombre de Usuario
+            </label>
+
+            <input asp-for="UsuarioNombre"
+                   class="form-control" />
+
+            <span asp-validation-for="UsuarioNombre"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password"
+                   class="form-label">
+                Contraseña
+            </label>
+
+            <input asp-for="Password"
+                   class="form-control" />
+
+            <span asp-validation-for="Password"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+    <label asp-for="IdRol"
+           class="form-label">
+        Rol
+    </label>
+
+    <select asp-for="IdRol"
+            class="form-select">
+
+        @foreach (var rol in ViewBag.Roles)
+        {
+            <option value="@rol.IdRol">
+                @rol.Nombre
+            </option>
+        }
+
+        </select>
+
+        <span asp-validation-for="IdRol"
+          class="text-danger">
+        </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Estado"
+                   class="form-label">
+                Estado
+            </label>
+
+            <select asp-for="Estado"
+                    class="form-select">
+
+                <option value="true">
+                    ACTIVO
+                </option>
+
+                <option value="false">
+                    INACTIVO
+                </option>
+
+            </select>
+
+            <span asp-validation-for="Estado"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FechaRegistro"
+                   class="form-label">
+                Fecha de Registro
+            </label>
+
+            <input asp-for="FechaRegistro"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <button type="submit"
+                class="btn btn-warning">
+            Actualizar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

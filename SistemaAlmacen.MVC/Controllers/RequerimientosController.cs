@@ -27,10 +27,27 @@ namespace SistemaAlmacen.MVC.Controllers
             return View(lista ?? new List<Requerimiento>());
         }
 
+        // CARGAR USUARIOS
+        private async Task<List<Usuario>> ObtenerUsuarios()
+        {
+            var client = _httpClientFactory.CreateClient("Api");
+
+            var usuarios = await client.GetFromJsonAsync<
+                List<Usuario>>(
+                "api/usuarios");
+
+            return usuarios?
+                .Where(x => x.Estado)
+                .ToList()
+                ?? new List<Usuario>();
+        }
+
         // MOSTRAR FORMULARIO DE REGISTRO
         [HttpGet]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            ViewBag.Usuarios = await ObtenerUsuarios();
+
             return View(new Requerimiento());
         }
 
@@ -43,8 +60,12 @@ namespace SistemaAlmacen.MVC.Controllers
             {
                 ModelState.AddModelError(
                     "IdUsuario",
-                    "Debe ingresar un usuario válido.");
+                    "Debe seleccionar un usuario válido.");
+            }
 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Usuarios = await ObtenerUsuarios();
                 return View(requerimiento);
             }
 
@@ -64,6 +85,8 @@ namespace SistemaAlmacen.MVC.Controllers
             ModelState.AddModelError(
                 "",
                 "No se pudo registrar el requerimiento: " + mensaje);
+
+            ViewBag.Usuarios = await ObtenerUsuarios();
 
             return View(requerimiento);
         }
@@ -87,6 +110,8 @@ namespace SistemaAlmacen.MVC.Controllers
                 return NotFound();
             }
 
+            ViewBag.Usuarios = await ObtenerUsuarios();
+
             return View(requerimiento);
         }
 
@@ -99,6 +124,19 @@ namespace SistemaAlmacen.MVC.Controllers
             if (id != requerimiento.IdRequerimiento)
             {
                 return BadRequest();
+            }
+
+            if (requerimiento.IdUsuario <= 0)
+            {
+                ModelState.AddModelError(
+                    "IdUsuario",
+                    "Debe seleccionar un usuario válido.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Usuarios = await ObtenerUsuarios();
+                return View(requerimiento);
             }
 
             var client = _httpClientFactory.CreateClient("Api");
@@ -117,6 +155,8 @@ namespace SistemaAlmacen.MVC.Controllers
             ModelState.AddModelError(
                 "",
                 "No se pudo actualizar el requerimiento: " + mensaje);
+
+            ViewBag.Usuarios = await ObtenerUsuarios();
 
             return View(requerimiento);
         }

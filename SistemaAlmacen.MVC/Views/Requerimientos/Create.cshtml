@@ -15,22 +15,38 @@
         </div>
 
         <div class="mb-3">
-            <label asp-for="IdUsuario" class="form-label">
-                ID Usuario
+
+            <label asp-for="IdUsuario"
+                   class="form-label">
+                Usuario
             </label>
 
-            <input asp-for="IdUsuario"
-                   class="form-control"
-                   type="number"
-                   min="1" />
+            <select asp-for="IdUsuario"
+                    class="form-select">
+
+                <option value="0">
+                    -- Seleccione un usuario --
+                </option>
+
+                @foreach (var usuario in ViewBag.Usuarios)
+                {
+                    <option value="@usuario.IdUsuario">
+                        @usuario.IdUsuario - @usuario.Nombre @usuario.Apellido (@usuario.UsuarioNombre)
+                    </option>
+                }
+
+            </select>
 
             <span asp-validation-for="IdUsuario"
                   class="text-danger">
             </span>
+
         </div>
 
         <div class="mb-3">
-            <label asp-for="Observacion" class="form-label">
+
+            <label asp-for="Observacion"
+                   class="form-label">
                 Observación
             </label>
 
@@ -41,6 +57,7 @@
             <span asp-validation-for="Observacion"
                   class="text-danger">
             </span>
+
         </div>
 
         <button type="submit"
