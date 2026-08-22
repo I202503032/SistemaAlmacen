@@ -1,0 +1,77 @@
+@model SistemaAlmacen.MVC.Models.DetalleMovimiento
+
+@{
+    ViewData["Title"] = "Nuevo Detalle de Movimiento";
+}
+
+<div class="container mt-4">
+
+    <h2>Nuevo Detalle de Movimiento</h2>
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdMovimiento"
+                   class="form-label">
+                ID Movimiento
+            </label>
+
+            <input asp-for="IdMovimiento"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="IdMovimiento"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdBien"
+                   class="form-label">
+                ID Bien
+            </label>
+
+            <input asp-for="IdBien"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="IdBien"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cantidad"
+                   class="form-label">
+                Cantidad
+            </label>
+
+            <input asp-for="Cantidad"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="Cantidad"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Registrar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

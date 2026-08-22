@@ -1,0 +1,78 @@
+@model SistemaAlmacen.MVC.Models.Ubicacion
+
+@{
+    ViewData["Title"] = "Editar Ubicación";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar Ubicación</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden"
+                       asp-for="IdUbicacion" />
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label">
+                        Nombre
+                    </label>
+
+                    <input asp-for="Nombre"
+                           class="form-control" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Descripcion" class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea asp-for="Descripcion"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                    <span asp-validation-for="Descripcion"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label">
+                        Estado
+                    </label>
+
+                    <select asp-for="Estado"
+                            class="form-select">
+                        <option value="true">ACTIVO</option>
+                        <option value="false">INACTIVO</option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-warning">
+                        Actualizar
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

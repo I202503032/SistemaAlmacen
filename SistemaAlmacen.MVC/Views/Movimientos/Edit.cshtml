@@ -1,0 +1,109 @@
+@model SistemaAlmacen.MVC.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Editar Movimiento";
+}
+
+<div class="container mt-4">
+
+    <h2>Editar Movimiento</h2>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.IdMovimiento"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <input type="hidden"
+               asp-for="IdMovimiento" />
+
+        <div class="mb-3">
+            <label class="form-label">
+                ID Movimiento
+            </label>
+
+            <input asp-for="IdMovimiento"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Fecha
+            </label>
+
+            <input asp-for="Fecha"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TipoMovimiento"
+                   class="form-label">
+                Tipo Movimiento
+            </label>
+
+            <select asp-for="TipoMovimiento"
+                    class="form-select">
+
+                <option value="ENTRADA">
+                    ENTRADA
+                </option>
+
+                <option value="SALIDA">
+                    SALIDA
+                </option>
+
+            </select>
+
+            <span asp-validation-for="TipoMovimiento"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdUsuario"
+                   class="form-label">
+                ID Usuario
+            </label>
+
+            <input asp-for="IdUsuario"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+
+            <span asp-validation-for="IdUsuario"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Observacion"
+                   class="form-label">
+                Observación
+            </label>
+
+            <textarea asp-for="Observacion"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Observacion"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-warning">
+            Actualizar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>

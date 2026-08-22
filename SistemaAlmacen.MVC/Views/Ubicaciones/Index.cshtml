@@ -1,0 +1,63 @@
+@model List<SistemaAlmacen.MVC.Models.Ubicacion>
+
+@{
+    ViewData["Title"] = "Ubicaciones";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Ubicaciones</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Nueva Ubicación
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Ubicación</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdUbicacion</td>
+                        <td>@item.Nombre</td>
+                        <td>@item.Descripcion</td>
+                        <td>
+                            @if (item.Estado)
+                            {
+                                <span class="badge bg-success">ACTIVO</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">INACTIVO</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@item.IdUbicacion"
+                               class="btn btn-sm btn-warning">
+                                Editar
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>

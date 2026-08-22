@@ -1,0 +1,61 @@
+@model List<SistemaAlmacen.MVC.Models.DetalleMovimiento>
+
+@{
+    ViewData["Title"] = "Detalle de Movimientos";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Detalle de Movimientos</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Nuevo Detalle
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No existen detalles de movimientos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Detalle</th>
+                        <th>ID Movimiento</th>
+                        <th>ID Bien</th>
+                        <th>Cantidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.IdDetalle</td>
+                            <td>@item.IdMovimiento</td>
+                            <td>@item.IdBien</td>
+                            <td>@item.Cantidad</td>
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.IdDetalle"
+                                   class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

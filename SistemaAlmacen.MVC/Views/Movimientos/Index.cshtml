@@ -1,0 +1,61 @@
+﻿@model List<SistemaAlmacen.MVC.Models.Movimiento>
+
+@{
+    ViewData["Title"] = "Movimientos";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Movimientos</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Nuevo Movimiento
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            No existen movimientos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Movimiento</th>
+                        <th>Tipo Movimiento</th>
+                        <th>Fecha</th>
+                        <th>ID Usuario</th>
+                        <th>Observación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var movimiento in Model)
+                    {
+                        <tr>
+                            <td>@movimiento.IdMovimiento</td>
+                            <td>@movimiento.TipoMovimiento</td>
+                            <td>@movimiento.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@movimiento.IdUsuario</td>
+                            <td>@movimiento.Observacion</td>
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@movimiento.IdMovimiento"
+                                   class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

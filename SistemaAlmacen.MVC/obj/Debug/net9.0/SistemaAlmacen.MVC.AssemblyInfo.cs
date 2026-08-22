@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaAlmacen.MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+079921d077af2c25fb1f96668312963ca74ef0e7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc5dd32972f1ecd0a35e3a29a1fc77688a1b4d46")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaAlmacen.MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaAlmacen.MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
